@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paul Hardebeck · Claude Automation</title>
+  <meta name="description" content="Paul Hardebeck builds Claude-powered automations: custom MCP servers, skills, and agent workflows that connect AI to the tools you already use." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4f2ec;
+      --white: #ffffff;
+      --ink: #121212;
+      --muted: #4b4b4b;
+      --orange: #ff5a1f;
+      --blue: #2f54ff;
+      --lime: #d7ff3c;
+      --pink: #ff9ad5;
+      --line: 2px solid var(--ink);
+      --shadow: 5px 5px 0 var(--ink);
+      --radius: 10px;
+      --max: 1140px;
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--display);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(18, 18, 18, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 17.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--mono); }
+
+    /* ---------- Nav ---------- */
+    nav { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: var(--line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+    .logo b {
+      display: grid; place-items: center; width: 36px; height: 36px;
+      background: var(--ink); color: var(--lime); border-radius: 8px;
+      font-family: var(--mono); font-size: 14px;
+    }
+    nav ul { display: flex; align-items: center; gap: 28px; list-style: none; }
+    nav ul a { text-decoration: none; font-weight: 600; font-size: 15px; }
+    nav ul a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border: var(--line); border-radius: var(--radius);
+      font-weight: 700; font-size: 15.5px; text-decoration: none;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-orange { background: var(--orange); color: var(--ink); }
+    .btn-white { background: var(--white); }
+    .btn-lime { background: var(--lime); }
+    nav .btn { padding: 8px 14px; font-size: 14px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 84px 0 88px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+    .status {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      background: var(--white); border: var(--line); border-radius: 999px; padding: 6px 14px; margin-bottom: 26px;
+    }
+    .status::before {
+      content: ""; width: 9px; height: 9px; border-radius: 50%; background: #1ecb4f;
+      box-shadow: 0 0 0 3px rgba(30, 203, 79, .25); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(30, 203, 79, 0); } }
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .hero h1 { font-size: clamp(44px, 6.2vw, 76px); margin-bottom: 26px; }
+    .mark {
+      background: var(--lime); padding: 0 .12em; border-radius: 6px;
+      box-decoration-break: clone; -webkit-box-decoration-break: clone;
+      display: inline-block; transform: rotate(-1.5deg);
+    }
+    .hero p { font-size: 20px; color: var(--muted); max-width: 52ch; margin-bottom: 34px; }
+    .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Terminal card */
+    .terminal {
+      background: var(--ink); color: #eaeaea; border: var(--line); border-radius: 14px;
+      box-shadow: 10px 10px 0 var(--blue); font-family: var(--mono); font-size: 14px; overflow: hidden;
+      transform: rotate(1.5deg);
+    }
+    .terminal-bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid #2c2c2c; }
+    .terminal-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .terminal-bar i:nth-child(1) { background: var(--orange); }
+    .terminal-bar i:nth-child(2) { background: var(--lime); }
+    .terminal-bar i:nth-child(3) { background: var(--blue); }
+    .terminal-body { padding: 20px 22px 24px; line-height: 1.9; }
+    .terminal .prompt { color: var(--lime); }
+    .terminal .dim { color: #8a8a8a; }
+    .terminal .ok { color: var(--lime); }
+    .cursor { display: inline-block; width: 9px; height: 17px; background: var(--lime); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---------- Ticker ---------- */
+    .ticker { background: var(--ink); color: var(--lime); border-top: var(--line); border-bottom: var(--line); overflow: hidden; }
+    .ticker-track { display: flex; width: max-content; animation: scroll 32s linear infinite; }
+    .ticker span { font-family: var(--mono); font-weight: 600; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; padding: 14px 0; white-space: nowrap; }
+    .ticker span::after { content: "✦"; color: var(--orange); margin: 0 26px; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+    section { padding: 96px 0; }
+    .section-head { margin-bottom: 44px; max-width: 680px; }
+    .kicker { font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; display: block; }
+    .section-head h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 14px; }
+    .section-head p { color: var(--muted); font-size: 18.5px; }
+
+    /* ---------- Services ---------- */
+    .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .card {
+      background: var(--white); border: var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+    .service { padding: 26px 24px; }
+    .service .icon {
+      width: 46px; height: 46px; border-radius: 10px; border: var(--line);
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .services .service:nth-child(1) .icon { background: var(--orange); }
+    .services .service:nth-child(2) .icon { background: var(--lime); }
+    .services .service:nth-child(3) .icon { background: var(--blue); color: var(--white); }
+    .services .service:nth-child(4) .icon { background: var(--pink); }
+    .service h3 { font-size: 21px; letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.15; }
+    .service p { font-size: 15.5px; color: var(--muted); }
+
+    /* ---------- Projects ---------- */
+    #work { background: var(--white); border-top: var(--line); border-bottom: var(--line); }
+    .filters { display: flex; gap: 10px; margin-bottom: 32px; flex-wrap: wrap; }
+    .filter {
+      font-family: var(--mono); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+      border: var(--line); background: var(--white); padding: 9px 16px; border-radius: 8px; cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink); transition: transform .1s, box-shadow .1s;
+    }
+    .filter:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .filter[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    .project { display: flex; flex-direction: column; overflow: hidden; background: var(--paper); }
+    .project[hidden] { display: none; }
+    .project-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 22px; border-bottom: var(--line);
+      font-family: var(--mono); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+    }
+    .project[data-type="pro"] .project-top { background: var(--blue); color: var(--white); }
+    .project[data-type="personal"] .project-top { background: var(--orange); color: var(--ink); }
+    .project-body { padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
+    .project h3 { font-size: 30px; line-height: 1.05; }
+    .project dl { display: grid; gap: 13px; }
+    .project dt { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .project dd { font-size: 16px; }
+    .project dd.result { font-weight: 700; }
+    .project dd.draft { border: 2px dashed var(--orange); background: #fff3ec; border-radius: 6px; padding: 6px 10px; font-size: 14.5px; font-style: italic; }
+    .project dd.draft::before { content: "✎ FILL IN: "; font-family: var(--mono); font-style: normal; font-weight: 600; font-size: 11.5px; color: var(--orange); }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .flow span {
+      font-family: var(--mono); font-size: 12px; font-weight: 600;
+      padding: 5px 9px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 6px;
+    }
+    .flow span:last-child { background: var(--lime); }
+    .flow i { font-style: normal; font-weight: 800; color: var(--orange); }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .stack li { list-style: none; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .stack li::before { content: "#"; color: var(--orange); }
+    .bullets { margin: 6px 0 6px 20px; }
+    .bullets li { margin-bottom: 2px; }
+    .bullets li::marker { color: var(--orange); }
+    .note { font-size: 13.5px; color: var(--muted); font-style: italic; }
+
+    /* ---------- Process ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+    .step { padding: 28px 26px; }
+    .step::before {
+      counter-increment: step; content: "0" counter(step);
+      display: block; font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -0.04em;
+      color: transparent; -webkit-text-stroke: 2px var(--ink); margin-bottom: 14px;
+    }
+    .step:nth-child(1)::before { color: var(--lime); }
+    .step:nth-child(2)::before { color: var(--orange); }
+    .step:nth-child(3)::before { color: var(--blue); }
+    .step h3 { font-size: 26px; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 16px; }
+
+    /* ---------- Certifications ---------- */
+    #certs { padding-top: 0; }
+    .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .cert { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .cert-issuer { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .cert h3 { font-size: 21px; letter-spacing: -0.02em; line-height: 1.15; }
+    .cert-meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; gap: 10px; }
+    .cert-year { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+    .badge {
+      font-family: var(--mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+      padding: 5px 10px; border: 1.5px solid var(--ink); border-radius: 6px; text-decoration: none; white-space: nowrap;
+    }
+    a.badge { background: var(--lime); }
+    a.badge:hover { background: var(--ink); color: var(--lime); }
+    .badge.pending { border-style: dashed; color: var(--muted); border-color: var(--muted); }
+    .cert.featured { background: var(--ink); color: var(--white); }
+    .cert.featured .cert-issuer { color: var(--lime); }
+
+    /* ---------- Contact ---------- */
+    #contact { padding-top: 0; }
+    .contact {
+      background: var(--blue); color: var(--white); border: var(--line); border-radius: 18px; box-shadow: 10px 10px 0 var(--ink);
+      padding: 64px 52px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 44px; align-items: center;
+    }
+    .contact h2 { font-size: clamp(36px, 5vw, 58px); margin-bottom: 16px; }
+    .contact h2 .mark { color: var(--ink); }
+    .contact p { color: #dfe5ff; font-size: 18.5px; }
+    .contact-links { display: grid; gap: 14px; }
+    .contact-links .btn { justify-content: space-between; color: var(--ink); padding: 16px 20px; font-size: 17px; }
+
+    footer { padding: 36px 0 52px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 960px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .terminal { transform: none; max-width: 520px; }
+      .services, .certs { grid-template-columns: repeat(2, 1fr); }
+      .projects { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; padding: 48px 28px; }
+    }
+    @media (max-width: 640px) {
+      nav ul li:not(:last-child) { display: none; }
+      .hero { padding: 56px 0 64px; }
+      .services, .steps, .certs { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .project-body { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#" class="logo"><b>PH</b>Paul Hardebeck</a>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#certs">Credentials</a></li>
+        <li><a href="#contact" class="btn btn-orange">Hire me</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <div class="status">Available for freelance projects</div>
+        <h1>Claude automations that do the <span class="mark">busywork</span> for you.</h1>
+        <p>I design and build AI tools on Claude: custom MCP servers, skills, and agent workflows that plug into the systems you already use. They take repetitive work off your team's plate.</p>
+        <div class="btns">
+          <a href="#work" class="btn btn-orange">See my work →</a>
+          <a href="#contact" class="btn btn-white">Start a project</a>
+        </div>
+      </div>
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar"><i></i><i></i><i></i></div>
+        <div class="terminal-body">
+          <div><span class="prompt">❯</span> plan dinners for next week</div>
+          <div class="dim">  connecting: calendar · kroger</div>
+          <div><span class="ok">✓</span> meals planned</div>
+          <div><span class="ok">✓</span> added to Google Calendar</div>
+          <div><span class="ok">✓</span> shopping list built</div>
+          <div><span class="ok">✓</span> items found at local store</div>
+          <div><span class="ok">✓</span> cart ready for checkout</div>
+          <div><span class="prompt">❯</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Claude Code</span><span>MCP servers</span><span>RAG</span><span>Semantic search</span><span>ETL pipelines</span><span>Agent workflows</span><span>Custom skills</span><span>API integrations</span>
+      <span>Claude Code</span><span>MCP servers</span><span>RAG</span><span>Semantic search</span><span>ETL pipelines</span><span>Agent workflows</span><span>Custom skills</span><span>API integrations</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">// Services</span>
+        <h2>What I build</h2>
+        <p>Practical AI that connects to real data and real tools. These aren't demos. They're workflows people use every week.</p>
+      </div>
+      <div class="services">
+        <div class="card service">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+          <h3>Custom MCP servers</h3>
+          <p>Connect Claude to your APIs, databases, and internal tools so it can look things up and take action.</p>
+        </div>
+        <div class="card service">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg></div>
+          <h3>Reporting automation</h3>
+          <p>End-to-end ETL pipelines that pull data, build reports, and deliver them where your team works.</p>
+        </div>
+        <div class="card service">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+          <h3>RAG &amp; semantic search</h3>
+          <p>Turn ticket history, documents, and knowledge bases into answers your team can find instantly.</p>
+        </div>
+        <div class="card service">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+          <h3>Skills &amp; assistants</h3>
+          <p>Purpose-built Claude assistants that follow your process, ask the right questions, and produce finished work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">// Selected work</span>
+        <h2>Things I've shipped</h2>
+        <p>A mix of personal builds and professional projects. Professional work is described in general terms to respect client confidentiality.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" aria-pressed="true" data-filter="all">All</button>
+        <button class="filter" aria-pressed="false" data-filter="pro">Professional</button>
+        <button class="filter" aria-pressed="false" data-filter="personal">Personal</button>
+      </div>
+
+      <div class="projects">
+
+        <!-- PROJECT: Change request search -->
+        <article class="card project" data-type="pro">
+          <div class="project-top"><span>Professional</span><span>01</span></div>
+          <div class="project-body">
+            <h3>Change Request Knowledge Search</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Fixes for recurring change requests were buried in closed tickets, so engineers kept solving the same problems from scratch.</dd></div>
+              <div><dt>What I built</dt><dd>A custom MCP server with semantic search over closed change-request tickets. A RAG pipeline indexes ticket history into a lightweight SQLite database. When a new ticket comes in, Claude surfaces the most similar past tickets and how they were resolved.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>The first version couldn't search by meaning, so it returned too many results or irrelevant ones. Upgrading the search model and moving the tickets into a secure database fixed it. Now Claude returns past solutions in plain language and shows its reasoning, so the person deciding can check its logic.</dd></div>
+              <div><dt>Result</dt><dd class="result">Saves 15–30 minutes per ticket by searching 2,500 past change requests, so new tickets start with proven solutions instead of a blank page.</dd></div>
+            </dl>
+            <div class="flow"><span>New ticket</span><i>→</i><span>Embed &amp; search</span><i>→</i><span>Similar closed tickets</span><i>→</i><span>Suggested fix</span></div>
+            <ul class="stack"><li>Claude</li><li>MCP</li><li>RAG</li><li>Embeddings</li><li>SQLite</li></ul>
+          </div>
+        </article>
+
+        <!-- PROJECT: Reporting automation -->
+        <article class="card project" data-type="pro">
+          <div class="project-top"><span>Professional</span><span>02</span></div>
+          <div class="project-body">
+            <h3>Automated Reporting Pipelines</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Recurring reports took hours of manual extracting, cleaning, formatting, and sending.</dd></div>
+              <div><dt>What I built</dt><dd>A set of end-to-end automations that run the full ETL cycle: extract the data, transform and load it, generate a custom report, then file a Freshdesk ticket with the finished report attached.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>Early runs didn't run on their own or on a schedule, and someone still had to send the output by hand. Connecting every step with MCP, APIs and a Python script made the process fully hands-off. I also built a tool to keep the database values the reports depend on up to date.</dd></div>
+              <div><dt>Result</dt><dd class="result">4 weekly reports (4+ hours of manual work saved each week) are delivered automatically before recipients in an earlier time zone start their workday.</dd></div>
+            </dl>
+            <div class="flow"><span>Extract</span><i>→</i><span>Transform</span><i>→</i><span>Load</span><i>→</i><span>Build report</span><i>→</i><span>Freshdesk ticket</span></div>
+            <ul class="stack"><li>Claude</li><li>ETL</li><li>Freshdesk API</li><li>Python</li></ul>
+          </div>
+        </article>
+
+        <!-- PROJECT: Ad ops MCP -->
+        <article class="card project" data-type="pro">
+          <div class="project-top"><span>Professional</span><span>03</span></div>
+          <div class="project-body">
+            <h3>Ad Operations MCP Toolkit</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>A steady stream of routine campaign change requests came in through Slack, and each one meant manual updates inside an attribution platform.</dd></div>
+              <div><dt>What I built</dt><dd>A custom MCP server that lets Claude make those changes directly. I used Claude to map the platform's API endpoints, then built tools for:</dd>
+                <dd><ul class="bullets">
+                  <li>targeting filter updates</li>
+                  <li>hours-of-operation and cap changes</li>
+                  <li>creating call-routing targets and campaigns</li>
+                  <li>real-time bidding (RTB) settings</li>
+                </ul></dd>
+                <dd>Every change is written to a change log automatically.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>The hardest part was getting Claude to tell which Slack requests it could safely complete and which needed a person. I added clear rules for sorting requests, plus a self-audit step that checks each change before Claude replies in Slack.</dd></div>
+              <div><dt>Result</dt><dd class="result">Routine platform changes are handled straight from a Slack message, with a built-in audit trail.</dd></div>
+            </dl>
+            <div class="flow"><span>Slack request</span><i>→</i><span>Claude triage</span><i>→</i><span>MCP tools</span><i>→</i><span>Self-audit</span><i>→</i><span>Change log + reply</span></div>
+            <ul class="stack"><li>Claude</li><li>MCP</li><li>REST APIs</li><li>Slack</li></ul>
+            <p class="note">Built for a former employer in digital advertising. Details generalized.</p>
+          </div>
+        </article>
+
+        <!-- PROJECT: Career coach -->
+        <article class="card project" data-type="personal">
+          <div class="project-top"><span>Personal build</span><span>04</span></div>
+          <div class="project-body">
+            <h3>Career Coach &amp; Resume Assistant</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Tailoring a resume to every job posting is slow, and it's hard to judge your own fit objectively.</dd></div>
+              <div><dt>What I built</dt><dd>An assistant that combines any uploaded resumes into one experience profile and compares it to a job posting. It asks clarifying questions about how relevant each role is, gives honest feedback on the fit, writes two tailored resumes, and keeps a job application tracker.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>It has to evaluate your fit and then write new resumes, and early versions got confused about which format and experience to use. Clear rules for choosing which experience to draw from fixed that. Every new resume is now saved back to the project, so each one builds on the last.</dd></div>
+              <div><dt>Result</dt><dd class="result">Faster, better-targeted applications grounded in real experience, with no inflated claims.</dd></div>
+            </dl>
+            <div class="flow"><span>Resumes + posting</span><i>→</i><span>Clarifying Qs</span><i>→</i><span>Fit assessment</span><i>→</i><span>2 tailored resumes</span><i>→</i><span>Job tracker</span></div>
+            <ul class="stack"><li>Claude</li><li>Custom skill</li><li>Document generation</li></ul>
+          </div>
+        </article>
+
+        <!-- PROJECT: Meal planner -->
+        <article class="card project" data-type="personal">
+          <div class="project-top"><span>Personal build</span><span>05</span></div>
+          <div class="project-body">
+            <h3>Meal Planner → Grocery Cart</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Weekly meal planning means juggling recipes, a calendar, a shopping list, and an online grocery order.</dd></div>
+              <div><dt>What I built</dt><dd>A Claude workflow that plans the week's meals, puts them on Google Calendar, builds a combined shopping list, then uses an MCP connection to find each item at my local Kroger and add it to my cart.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>Early carts were full of items that weren't cost-effective for a family of three. Teaching the planner from past receipts fixed it: it now picks our usual brands and buys for our family's size. No more 20-pound bags of potatoes.</dd></div>
+              <div><dt>Result</dt><dd class="result">One conversation goes from "what's for dinner?" to a cart that's ready to check out.</dd></div>
+            </dl>
+            <div class="flow"><span>Plan meals</span><i>→</i><span>Google Calendar</span><i>→</i><span>Shopping list</span><i>→</i><span>Kroger search</span><i>→</i><span>Cart</span></div>
+            <ul class="stack"><li>Claude</li><li>MCP</li><li>Kroger API</li><li>Google Calendar</li></ul>
+          </div>
+        </article>
+
+        <!-- PROJECT: Fantasy football -->
+        <article class="card project" data-type="personal">
+          <div class="project-top"><span>Personal build</span><span>06</span></div>
+          <div class="project-body">
+            <h3>Fantasy Football Team Optimizer</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Weekly roster decisions depend on stats, injuries, and matchups spread across many sources.</dd></div>
+              <div><dt>What I built</dt><dd>An assistant that pulls league and player data through MCP and projects scores using my league's own scoring rules. It helps with draft picks, recommends the best lineup, and suggests waiver pickups, including ones that block an opponent's needs. Each week it writes a summary explaining the data behind every call.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>Draft picks and early-season projections relied too heavily on last season's stats, so I added a current-season data connection. During the season I added more analysis: route and snap-share trends, plus defensive injuries that could open up a matchup for an offensive player.</dd></div>
+              <div><dt>Result</dt><dd class="result">Data-driven decisions with reasoning I can read in minutes.</dd></div>
+            </dl>
+            <div class="flow"><span>League + player data</span><i>→</i><span>Score projections</span><i>→</i><span>Lineup &amp; waivers</span><i>→</i><span>Weekly brief</span></div>
+            <ul class="stack"><li>Claude</li><li>MCP</li><li>Sports data APIs</li><li>Projection modeling</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">// Process</span>
+        <h2>How I work</h2>
+        <p>Small, focused engagements that end with something your team actually uses.</p>
+      </div>
+      <div class="steps">
+        <div class="card step">
+          <h3>Discover</h3>
+          <p>We map the workflow that's costing you time, the tools involved, and what "done" looks like.</p>
+        </div>
+        <div class="card step">
+          <h3>Build</h3>
+          <p>I build and test the automation against your real data, with check-ins so you see progress early.</p>
+        </div>
+        <div class="card step">
+          <h3>Hand off</h3>
+          <p>You get a working tool, clear docs, and a walkthrough so your team can run and adjust it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">// Credentials</span>
+        <h2>Certifications</h2>
+        <p>Formal training behind the hands-on work.</p>
+      </div>
+      <div class="certs">
+        <!-- To finish an in-progress cert: change the year, and replace the <span class="badge pending"> with
+             <a href="YOUR-LINK" target="_blank" rel="noopener" class="badge">Verify ↗</a> -->
+        <div class="card cert featured">
+          <span class="cert-issuer">Coursera</span>
+          <h3>Mastering Claude AI: Prompting, APIs, RAG &amp; MCP Specialization</h3>
+          <div class="cert-meta"><span class="cert-year">2026</span><a href="https://www.coursera.org/account/accomplishments/specialization/9DG13EEP4S06" target="_blank" rel="noopener" class="badge">Verify ↗</a></div>
+        </div>
+        <div class="card cert">
+          <span class="cert-issuer">Google</span>
+          <h3>Generative AI Leader Professional Certificate</h3>
+          <div class="cert-meta"><span class="cert-year">2025</span><a href="https://www.coursera.org/account/accomplishments/specialization/W5UUR1B82FYZ" target="_blank" rel="noopener" class="badge">Verify ↗</a></div>
+        </div>
+        <div class="card cert">
+          <span class="cert-issuer">Google</span>
+          <h3>Project Management Professional Certificate</h3>
+          <div class="cert-meta"><span class="cert-year">2021</span><a href="https://www.coursera.org/account/accomplishments/specialization/0ALD2EQ0P14G" target="_blank" rel="noopener" class="badge">Verify ↗</a></div>
+        </div>
+        <div class="card cert">
+          <span class="cert-issuer">IBM</span>
+          <h3>IBM AI Developer Professional Certificate</h3>
+          <div class="cert-meta"><span class="cert-year">Expected 2027</span><span class="badge pending">In progress</span></div>
+        </div>
+        <div class="card cert">
+          <span class="cert-issuer">IBM</span>
+          <h3>Generative AI for Growth Marketing</h3>
+          <div class="cert-meta"><span class="cert-year">Expected 2026</span><span class="badge pending">In progress</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Have a workflow that <span class="mark">eats your week?</span></h2>
+          <p>Tell me about it. I'll reply with whether Claude can help and what a first version could look like.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:bigpaulyllc@gmail.com" class="btn btn-lime">Email me <span>→</span></a>
+          <a href="https://www.linkedin.com/in/paul-hardebeck-baa00220/" target="_blank" rel="noopener" class="btn btn-white">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/paulhardebeck-svg" target="_blank" rel="noopener" class="btn btn-white">GitHub <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Paul Hardebeck</span>
+      <span>Built with Claude Code · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const buttons = document.querySelectorAll(".filter");
+    const projects = document.querySelectorAll(".project");
+    buttons.forEach(btn => btn.addEventListener("click", () => {
+      buttons.forEach(b => b.setAttribute("aria-pressed", b === btn));
+      const f = btn.dataset.filter;
+      projects.forEach(p => p.hidden = f !== "all" && p.dataset.type !== f);
+    }));
+  </script>
+</body>
+</html>
