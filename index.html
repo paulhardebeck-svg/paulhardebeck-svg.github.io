@@ -252,11 +252,11 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <nav>
     <div class="wrap">
-      <a href="#" class="logo"><b>PH</b>Paul Hardebeck</a>
+      <a href="#top" class="logo"><b>PH</b>Paul Hardebeck</a>
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#work">Work</a></li>
@@ -349,16 +349,33 @@
 
       <div class="projects">
 
-        <!-- PROJECT: Change request search -->
+        <!-- PROJECT: Ticket-to-integration automation -->
         <article class="card project" data-type="pro">
           <div class="project-top"><span>Professional</span><span>01</span></div>
+          <div class="project-body">
+            <h3>Ticket-to-Integration Automation</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Every new call-campaign request came in as a Freshdesk ticket. Someone had to read it, look up the right configuration, build the integration by hand in Ringba, double-check it, and write the reply. It was slow, and a missed detail meant a broken campaign.</dd></div>
+              <div><dt>What I built</dt><dd>A natural-language MCP server with tools that run the whole request. It parses the Freshdesk ticket, looks up configuration details in a data library, creates the integration in Ringba through its API, audits the new integration against the original ticket, writes the Freshdesk response, and adds any new configuration details back to the library, so the next request starts with more answers.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>Ringba's API documentation didn't cover several calls the workflow needed. I mapped them myself by testing requests and comparing them against what the platform did in the UI.</dd></div>
+              <div><dt>Result</dt><dd class="result">25% faster response time on campaign creation and update requests. The audit step catches mismatches before a human ever sees them, and the library gets smarter with every ticket.</dd></div>
+            </dl>
+            <div class="flow"><span>Freshdesk ticket</span><i>→</i><span>Parse &amp; look up</span><i>→</i><span>Create in Ringba</span><i>→</i><span>Audit vs. ticket</span><i>→</i><span>Reply + update library</span></div>
+            <ul class="stack"><li>Claude</li><li>MCP</li><li>Freshdesk API</li><li>Ringba API</li><li>REST APIs</li><li>Python</li></ul>
+            <p class="note">Built for a former employer. Details generalized.</p>
+          </div>
+        </article>
+
+        <!-- PROJECT: Change request search -->
+        <article class="card project" data-type="pro">
+          <div class="project-top"><span>Professional</span><span>02</span></div>
           <div class="project-body">
             <h3>Change Request Knowledge Search</h3>
             <dl>
               <div><dt>Problem</dt><dd>Fixes for recurring change requests were buried in closed tickets, so engineers kept solving the same problems from scratch.</dd></div>
               <div><dt>What I built</dt><dd>A custom MCP server with semantic search over closed change-request tickets. A RAG pipeline indexes ticket history into a lightweight SQLite database. When a new ticket comes in, Claude surfaces the most similar past tickets and how they were resolved.</dd></div>
               <div><dt>What broke &amp; how I fixed it</dt><dd>The first version couldn't search by meaning, so it returned too many results or irrelevant ones. Upgrading the search model and moving the tickets into a secure database fixed it. Now Claude returns past solutions in plain language and shows its reasoning, so the person deciding can check its logic.</dd></div>
-              <div><dt>Result</dt><dd class="result">Saves 15–30 minutes per ticket by searching 2,500 past change requests, so new tickets start with proven solutions instead of a blank page.</dd></div>
+              <div><dt>Result</dt><dd class="result">Saves 15–30 minutes per ticket by searching ~2,000 past change requests, so new tickets start with proven solutions instead of a blank page.</dd></div>
             </dl>
             <div class="flow"><span>New ticket</span><i>→</i><span>Embed &amp; search</span><i>→</i><span>Similar closed tickets</span><i>→</i><span>Suggested fix</span></div>
             <ul class="stack"><li>Claude</li><li>MCP</li><li>RAG</li><li>Embeddings</li><li>SQLite</li></ul>
@@ -367,7 +384,7 @@
 
         <!-- PROJECT: Reporting automation -->
         <article class="card project" data-type="pro">
-          <div class="project-top"><span>Professional</span><span>02</span></div>
+          <div class="project-top"><span>Professional</span><span>03</span></div>
           <div class="project-body">
             <h3>Automated Reporting Pipelines</h3>
             <dl>
@@ -383,7 +400,7 @@
 
         <!-- PROJECT: Ad ops MCP -->
         <article class="card project" data-type="pro">
-          <div class="project-top"><span>Professional</span><span>03</span></div>
+          <div class="project-top"><span>Professional</span><span>04</span></div>
           <div class="project-body">
             <h3>Ad Operations MCP Toolkit</h3>
             <dl>
@@ -407,7 +424,7 @@
 
         <!-- PROJECT: Career coach -->
         <article class="card project" data-type="personal">
-          <div class="project-top"><span>Personal build</span><span>04</span></div>
+          <div class="project-top"><span>Personal build</span><span>05</span></div>
           <div class="project-body">
             <h3>Career Coach &amp; Resume Assistant</h3>
             <dl>
@@ -423,33 +440,33 @@
 
         <!-- PROJECT: Meal planner -->
         <article class="card project" data-type="personal">
-          <div class="project-top"><span>Personal build</span><span>05</span></div>
+          <div class="project-top"><span>Personal build</span><span>06</span></div>
           <div class="project-body">
             <h3>Meal Planner → Grocery Cart</h3>
             <dl>
               <div><dt>Problem</dt><dd>Weekly meal planning means juggling recipes, a calendar, a shopping list, and an online grocery order.</dd></div>
-              <div><dt>What I built</dt><dd>A Claude workflow that plans the week's meals, puts them on Google Calendar, builds a combined shopping list, then uses an MCP connection to find each item at my local Kroger and add it to my cart.</dd></div>
+              <div><dt>What I built</dt><dd>A Claude workflow that plans the week's meals, puts them on Google Calendar, builds a combined shopping list, then uses an open-source Kroger MCP server I set up and connected to find each item at my local Kroger and add it to my cart.</dd></div>
               <div><dt>What broke &amp; how I fixed it</dt><dd>Early carts were full of items that weren't cost-effective for a family of three. Teaching the planner from past receipts fixed it: it now picks our usual brands and buys for our family's size. No more 20-pound bags of potatoes.</dd></div>
               <div><dt>Result</dt><dd class="result">One conversation goes from "what's for dinner?" to a cart that's ready to check out.</dd></div>
             </dl>
             <div class="flow"><span>Plan meals</span><i>→</i><span>Google Calendar</span><i>→</i><span>Shopping list</span><i>→</i><span>Kroger search</span><i>→</i><span>Cart</span></div>
-            <ul class="stack"><li>Claude</li><li>MCP</li><li>Kroger API</li><li>Google Calendar</li></ul>
+            <ul class="stack"><li>Claude</li><li>MCP</li><li>Kroger MCP (open source)</li><li>Google Calendar</li></ul>
           </div>
         </article>
 
         <!-- PROJECT: Fantasy football -->
         <article class="card project" data-type="personal">
-          <div class="project-top"><span>Personal build</span><span>06</span></div>
+          <div class="project-top"><span>Personal build</span><span>07</span></div>
           <div class="project-body">
             <h3>Fantasy Football Team Optimizer</h3>
             <dl>
               <div><dt>Problem</dt><dd>Weekly roster decisions depend on stats, injuries, and matchups spread across many sources.</dd></div>
-              <div><dt>What I built</dt><dd>An assistant that pulls league and player data through MCP and projects scores using my league's own scoring rules. It helps with draft picks, recommends the best lineup, and suggests waiver pickups, including ones that block an opponent's needs. Each week it writes a summary explaining the data behind every call.</dd></div>
-              <div><dt>What broke &amp; how I fixed it</dt><dd>Draft picks and early-season projections relied too heavily on last season's stats, so I added a current-season data connection. During the season I added more analysis: route and snap-share trends, plus defensive injuries that could open up a matchup for an offensive player.</dd></div>
+              <div><dt>What I built</dt><dd>An assistant that pulls league and player data through an open-source NFL stats MCP server I set up and connected, and projects scores using my league's own scoring rules. It helps with draft picks, recommends the best lineup, and suggests waiver pickups, including ones that block an opponent's needs. Each week it writes a summary explaining the data behind every call.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>Draft picks and early-season projections relied too heavily on last season's stats, so I set up and connected an open-source NFL stats MCP server for current-season data. During the season I added more analysis: route and snap-share trends, plus defensive injuries that could open up a matchup for an offensive player.</dd></div>
               <div><dt>Result</dt><dd class="result">Data-driven decisions with reasoning I can read in minutes.</dd></div>
             </dl>
             <div class="flow"><span>League + player data</span><i>→</i><span>Score projections</span><i>→</i><span>Lineup &amp; waivers</span><i>→</i><span>Weekly brief</span></div>
-            <ul class="stack"><li>Claude</li><li>MCP</li><li>Sports data APIs</li><li>Projection modeling</li></ul>
+            <ul class="stack"><li>Claude</li><li>MCP</li><li>NFL stats MCP (open source)</li><li>Projection modeling</li></ul>
           </div>
         </article>
 
@@ -514,7 +531,7 @@
         <div class="card cert">
           <span class="cert-issuer">IBM</span>
           <h3>Generative AI for Growth Marketing</h3>
-          <div class="cert-meta"><span class="cert-year">Expected 2026</span><span class="badge pending">In progress</span></div>
+          <div class="cert-meta"><span class="cert-year">Expected 2027</span><span class="badge pending">In progress</span></div>
         </div>
       </div>
     </div>
