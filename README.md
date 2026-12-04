@@ -1,28 +1,37 @@
 # Paul Hardebeck · Portfolio
 
-A single-page portfolio site. It's plain HTML and CSS with no build step, so it runs as-is on GitHub Pages.
+**Live site:** https://paulhardebeck-svg.github.io
 
-## Status
+Case studies of the Claude automations I've built: MCP servers, RAG search, multi-agent workflows, and reporting pipelines. Each one covers the problem, what I built, what broke, and the result.
 
-All placeholders are filled in, and the page is ready to publish.
+## Why there's no code for the work projects
 
-**Adding a new project later:** copy one `<article class="card project">…</article>` block in `index.html`, then change its text and its number. Use `data-type="pro"` for a blue professional header or `data-type="personal"` for an orange one.
+The professional projects were built for a former employer, so the code stays with them. The case studies describe what each tool did and how it was put together, with client details generalized. I'm happy to walk through any of them in detail.
 
-**Finishing an in-progress certification:** see the comment above the certificate cards in `index.html`.
+## How this site was built
 
-## Publish on GitHub Pages
+- **Built with Claude Code.** I wrote the brief and the content, and Claude Code handled the build. I reviewed every change before committing.
+- **Plain HTML and CSS.** No framework or build step. It's one page that loads fast and runs as-is on GitHub Pages.
+- **Structured for reuse.** Each project is a self-contained card with the same four fields, so adding a new build means copying one block.
 
-1. On GitHub, create a **public** repository named exactly `<your-username>.github.io`.
-2. Upload `index.html` (and this README) to the repo: **Add file → Upload files → Commit**.
-3. Go to **Settings → Pages**. Under *Build and deployment*, set **Source: Deploy from a branch**, **Branch: main / (root)**, then **Save**.
-4. Wait about a minute. Your site will be live at `https://<your-username>.github.io`.
+## Projects on the site
 
-To update the site later, edit `index.html` and commit again. GitHub republishes automatically.
+| # | Project | Type | Stack |
+|---|---------|------|-------|
+| 01 | Ticket-to-Integration Automation | Professional | Claude, MCP, Freshdesk API, Ringba API, Python |
+| 02 | Change Request Knowledge Search | Professional | Claude, MCP, RAG, embeddings, SQLite |
+| 03 | Automated Reporting Pipelines | Professional | Claude, ETL, Freshdesk API, Python |
+| 04 | Ad Operations MCP Toolkit | Professional | Claude, MCP, REST APIs, Slack |
+| 05 | Career Coach & Resume Assistant | Personal | Claude, custom skill |
+| 06 | Meal Planner → Grocery Cart | Personal | Claude, open-source Kroger MCP, Google Calendar |
+| 07 | Fantasy Football Team Optimizer | Personal | Claude, open-source NFL stats MCP |
 
-## Adding screenshots later
+## Updating the site
 
-Create an `images/` folder, add PNG or GIF files, and insert them inside a project card:
+- **New project:** copy one `<article class="card project">` block in `index.html`, change the text and number, and set `data-type="pro"` or `data-type="personal"`.
+- **Screenshots:** add images to `/images` and place an `<img>` inside the card.
+- Commit to `main` and GitHub Pages republishes in about a minute.
 
-```html
-<img src="images/meal-planner.png" alt="Meal planner adding items to a Kroger cart" style="width:100%;border-radius:10px;border:1px solid #e6e2da;">
-```
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/paul-hardebeck-baa00220) · bigpaulyllc@gmail.com
