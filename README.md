@@ -25,6 +25,7 @@ The professional projects were built for a former employer, so the code stays wi
 | 05 | Career Coach & Resume Assistant | Personal | Claude, custom skill |
 | 06 | Meal Planner → Grocery Cart | Personal | Claude, open-source Kroger MCP, Google Calendar |
 | 07 | Fantasy Football Team Optimizer | Personal | Claude, open-source NFL stats MCP |
+| 08 | Kitchen Dashboard | Personal | Claude Code, React, Vite, GitHub Actions, GitHub Pages |
 
 ## Updating the site
 

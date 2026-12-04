@@ -181,6 +181,8 @@
     .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
     .stack li { list-style: none; font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .stack li::before { content: "#"; color: var(--orange); }
+    .project-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .project-links .btn { padding: 9px 16px; font-size: 14.5px; }
     .bullets { margin: 6px 0 6px 20px; }
     .bullets li { margin-bottom: 2px; }
     .bullets li::marker { color: var(--orange); }
@@ -467,6 +469,26 @@
             </dl>
             <div class="flow"><span>League + player data</span><i>→</i><span>Score projections</span><i>→</i><span>Lineup &amp; waivers</span><i>→</i><span>Weekly brief</span></div>
             <ul class="stack"><li>Claude</li><li>MCP</li><li>NFL stats MCP (open source)</li><li>Projection modeling</li></ul>
+          </div>
+        </article>
+
+        <!-- PROJECT: Kitchen dashboard -->
+        <article class="card project" data-type="personal">
+          <div class="project-top"><span>Personal build</span><span>08</span></div>
+          <div class="project-body">
+            <h3>Kitchen Dashboard</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Our family calendar, chores and grocery list lived in separate places, and none of them could be read at a glance from across the kitchen.</dd></div>
+              <div><dt>What I built</dt><dd>A wall-mounted family dashboard that puts the calendar, chores and grocery list on one screen, sized to read from across the room. Chores check off with a tap, a night mode dims it after dark, and groceries can be added by voice: say "milk … eggs … bread" and it adds three items. I built it with Claude Code from a one-page brief, shipping one pull request per feature.</dd></div>
+              <div><dt>What broke &amp; how I fixed it</dt><dd>I kept a running log of everything that broke, from layouts overflowing the wall screen to speech recognition that ignored commas, so a spoken list came back as a single item. Splitting the voice input on pauses fixed it. Each fix went in as its own pull request.</dd></div>
+              <div><dt>Result</dt><dd class="result">One screen the whole family actually reads, deployed automatically to GitHub Pages on every merge.</dd></div>
+            </dl>
+            <div class="flow"><span>One-page brief</span><i>→</i><span>Claude Code</span><i>→</i><span>PR per feature</span><i>→</i><span>GitHub Actions</span><i>→</i><span>Live on the wall</span></div>
+            <ul class="stack"><li>Claude Code</li><li>React</li><li>Vite</li><li>GitHub Actions</li><li>GitHub Pages</li><li>Speech recognition</li></ul>
+            <div class="project-links">
+              <a href="https://paulhardebeck-svg.github.io/kitchen-dashboard/" target="_blank" rel="noopener" class="btn btn-lime">Live demo ↗</a>
+              <a href="https://github.com/paulhardebeck-svg/kitchen-dashboard" target="_blank" rel="noopener" class="btn btn-white">View code ↗</a>
+            </div>
           </div>
         </article>
 
